@@ -342,12 +342,16 @@ cat ref_mutation/quinx_rdl_mut_nucleotide.fasta blast_rdl_to_consensus_simple/ou
 
 # Code Draft Section
 
-## Annotation statistics
 
-## Generate annotation stats with AGAT
+## Blast the Met gene against the liftoff protein sequence
 
 ```bash
-agat_sp_statistics.pl --gff consensus_simple_lifted_annotation.gff3 -o liftoff_simple/liftoff_simple_annotation_gff_statistics.txt
+# Clean the dots into '*'
+sed 's/\./*/g' liftoff_annotation/consensus_simple_proteins_idCulPipi1.faa > liftoff_annotation/consensus_simple_proteins_clean.faa
+
+makeblastdb -in liftoff_annotation/consensus_simple_proteins_clean.faa -dbtype prot -out liftoff_annotation/consensus_lifted_prot_db
+
+blastp -query quinx_met_cds.fasta -db liftoff_annotation/consensus_lifted_prot_db -evalue 1e-10 -outfmt '6 qseqid sseqid pident length qlen slen evalue bitscore' -out met_hits.tsv
 ```
 
 # Genome Survey Analysis
