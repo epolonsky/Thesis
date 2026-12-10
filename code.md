@@ -354,6 +354,35 @@ makeblastdb -in liftoff_annotation/consensus_simple_proteins_clean.faa -dbtype p
 blastp -query quinx_met_cds.fasta -db liftoff_annotation/consensus_lifted_prot_db -evalue 1e-10 -outfmt '6 qseqid sseqid pident length qlen slen evalue bitscore' -out met_hits.tsv
 ```
 
+```bash
+# Pull both proteins from your original Liftoff file
+seqkit grep -p 'g22176.t1' -p 'g22177.t1' ~/data/liftoff_annotation/consensus_simple_proteins_idCulPipi1.faa
+
+# Pull both CDS sequences
+seqkit grep -p 'g22176.t1' -p 'g22177.t1' ~/data/liftoff_annotation/consensus_simple_CDS_idCulPipi1.fasta
+
+# Check their exact coordinates on the contig in your GFF3
+grep -E "g22176|g22177" ~/data/liftoff_annotation/consensus_simple_idCulPipi1_lifted_annotation.gff3
+```
+
+```bash
+# Check the exact start/end coordinates of g22177 on OZ004313.1
+grep "g22177" ~/data/liftoff_annotation/consensus_simple_idCulPipi1_lifted_annotation.gff3 | awk '$3=="gene"'
+
+# Save the predicted proteins and CDS for both fragments
+mkdir -p ~/data/jh_receptor_sequences
+seqkit grep -p 'g22176.t1' -p 'g22177.t1' ~/data/liftoff_annotation/consensus_simple_proteins_idCulPipi1.faa > ~/data/jh_receptor_sequences/culpip_met_proteins_split.fasta
+seqkit grep -p 'g22176.t1' -p 'g22177.t1' ~/data/liftoff_annotation/consensus_simple_CDS_idCulPipi1.fasta > ~/data/jh_receptor_sequences/culpip_met_cds_split.fasta
+
+# Extract the full Met genomic locus (170,789,786 to 170,874,780) and reverse complement (-i) since it's on the '-' strand
+samtools faidx -i ~/data/consensus_simple.fasta OZ004313.1:170789786-170874780 > ~/data/jh_receptor_sequences/culpip_met_full_genomic_locus.fasta
+```
+## Blast the TAI gene against the liftoff protein sequence
+
+```bash
+
+```
+
 # Genome Survey Analysis
 
 ## Get the K-mer counts with Jellyfish
