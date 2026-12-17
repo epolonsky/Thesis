@@ -342,6 +342,11 @@ cat ref_mutation/quinx_rdl_mut_nucleotide.fasta blast_rdl_to_consensus_simple/ou
 
 # Code Draft Section
 
+## seqkit amplicon kdr primer pcr check
+
+```bash
+seqkit amplicon -p kdr_virtual_pcr/primer.tsv -m 0 --bed -o kdr_virtual_pcr/kdr_amplicons.bed consensus_simple.fasta
+```
 
 ## Blast the Met gene against the liftoff protein sequence
 
