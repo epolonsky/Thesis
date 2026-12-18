@@ -48,7 +48,7 @@ The workflow used Conda-managed environments for software installation and depen
 | Conda             | 26.3.2      |
 | FastQC            | 0.12.1      |
 | Trimmomatic       | 0.40        |
-| Bowtie2           | 2.5.4       |
+| Bowtie 2          | 2.5.4       |
 | SAMtools          | 1.19.2      |
 | BLAST+            | 2.17.0      |
 | Biopython         | 1.87        |
