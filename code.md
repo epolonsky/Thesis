@@ -26,7 +26,7 @@ trimmomatic PE -threads 2 -Xms1024m -Xmx8g -phred33 F7_PP_DNA_S15_R1_001.fastq.g
 fastqc -o fastqc_output trimmomatic_output/R1_paired.fastq.gz trimmomatic_output/R2_paired.fastq.gz
 ```
 
-## Map reads to the Culex pipiens reference genome with Bowtie2
+## Map reads to the Culex pipiens reference genome with Bowtie 2
 
 Reads were mapped against the NCBI chromosome-level assembly:
 
